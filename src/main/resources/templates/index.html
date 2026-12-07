@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Jernigan Labs | Club day and tutoring scheduling for schools')}"></head>
+<body>
+<a href="#contact" class="skip-link">Skip to contact form</a>
+<header th:replace="~{fragments :: header}"></header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-copy">
+        <h1>Club days and tutoring pulls, without the spreadsheet.</h1>
+        <p class="hero-sub">Scheduling software built by a working CS teacher, for the parts of the school day that shared forms and email chains keep losing.</p>
+        <div class="hero-actions">
+          <a href="#pilot" class="btn btn-primary">See how a pilot works</a>
+          <a href="#tools" class="btn btn-secondary">See the tools</a>
+        </div>
+        <p class="hero-note">Free pilots through spring 2027.</p>
+      </div>
+
+      <div class="hero-demo">
+        <div class="demo-card" data-demo>
+          <div class="demo-head">
+            <div class="demo-title">
+              <span>Club Day &middot; Mon, Dec 14</span>
+              <span class="deadline">Closes Fri 3:00 PM</span>
+            </div>
+            <div class="demo-tabs" role="tablist" aria-label="Choose a view" hidden>
+              <button type="button" class="demo-tab" role="tab" id="tab-admin" aria-controls="panel-admin" aria-selected="true">Admin view</button>
+              <button type="button" class="demo-tab" role="tab" id="tab-student" aria-controls="panel-student" aria-selected="false" tabindex="-1">Student view</button>
+            </div>
+          </div>
+
+          <div id="panel-admin" role="tabpanel" aria-labelledby="tab-admin">
+            <div class="stats">
+              <div><div class="stat-num">412</div><div class="stat-label">signed up</div></div>
+              <div><div class="stat-num warn">26</div><div class="stat-label">not yet</div></div>
+              <div><div class="stat-num">2</div><div class="stat-label">clubs full</div></div>
+            </div>
+            <div class="list-label">Not signed up yet</div>
+            <ul class="unsigned">
+              <li><span><span class="who">Avery Tran</span> <span class="meta">&middot; 9th</span></span><span class="meta">Rm 112</span></li>
+              <li><span><span class="who">Jordan Ellis</span> <span class="meta">&middot; 10th</span></span><span class="meta">Rm 207</span></li>
+              <li><span><span class="who">Maya Brooks</span> <span class="meta">&middot; 9th</span></span><span class="meta">Rm 112</span></li>
+              <li><span><span class="who">Sam Delgado</span> <span class="meta">&middot; 11th</span></span><span class="meta">Rm 301</span></li>
+            </ul>
+            <div class="demo-actions">
+              <span class="chip solid">Remind all 26</span>
+              <span class="chip">Auto-place after deadline</span>
+            </div>
+          </div>
+
+          <div id="panel-student" role="tabpanel" aria-labelledby="tab-student" hidden>
+            <button type="button" class="club" aria-pressed="true"><span><span class="name">Robotics Club</span><span class="room">Room 204 &middot; Ms. Rivera</span></span><span class="tag" data-seats="4 seats left">Your pick</span></button>
+            <button type="button" class="club" aria-pressed="false"><span><span class="name">Chess &amp; Coffee (decaf)</span><span class="room">Library &middot; Mr. Okafor</span></span><span class="tag" data-seats="11 seats left">11 seats left</span></button>
+            <button type="button" class="club" disabled><span><span class="name">Open Studio</span><span class="room">Art Room &middot; Ms. Lindqvist</span></span><span class="tag">Full</span></button>
+            <button type="button" class="club" aria-pressed="false"><span><span class="name">Quiet Study Hall</span><span class="room">Room 110 &middot; Mr. Abernathy</span></span><span class="tag" data-seats="23 seats left">23 seats left</span></button>
+          </div>
+
+          <div class="demo-foot">Sample data. Every name here is made up.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem -->
+  <section aria-labelledby="problem-h" style="border-top: 1px solid var(--rule)">
+    <div class="container">
+      <h2 id="problem-h" class="section-title">Sound familiar?</h2>
+      <div class="grid">
+        <div class="card">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 20h18"/><path d="M6 20V8"/><path d="M18 20v-4"/></svg>
+          <h3>The club with 60 kids and the club with 3.</h3>
+          <p>Paper lists and shared forms don't know about room capacity, so somebody rebalances it by hand.</p>
+        </div>
+        <div class="card">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M12 14v6"/><path d="M8 17l4-3 4 3"/></svg>
+          <h3>Two teachers, one student, same period.</h3>
+          <p>Whoever emails first gets the student, and nobody else finds out until the kid is in the wrong room.</p>
+        </div>
+        <div class="card">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          <h3>The spreadsheet only one person understands.</h3>
+          <p>Rosters live in email threads and shared sheets, so one canceled session turns into a scramble.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools -->
+  <section id="tools" class="band" aria-labelledby="tools-h">
+    <div class="container">
+      <h2 id="tools-h" class="section-title">Two tools, already running in a real school.</h2>
+      <div class="grid wide">
+        <article class="product">
+          <span class="status">In daily use at one school &middot; Pilot schools wanted</span>
+          <h3>Club Day Scheduler</h3>
+          <p class="promise">Students pick a club. Seats and deadlines take care of themselves.</p>
+          <div class="what">
+            <div class="mono-label">What it is</div>
+            <p>A sign-up system for any day when students choose a club or activity instead of following their regular schedule: club days, flex days, advisory choice, or enrichment blocks.</p>
+          </div>
+          <div>
+            <div class="mono-label">How it works</div>
+            <ol class="steps">
+              <li><span class="step-num" aria-hidden="true">1</span><span>Staff post each club with a room and a seat limit.</span></li>
+              <li><span class="step-num" aria-hidden="true">2</span><span>Students sign in with their school Google account and pick one before the deadline.</span></li>
+              <li><span class="step-num" aria-hidden="true">3</span><span>Sign-ups close on their own, and every teacher gets a current roster.</span></li>
+            </ol>
+          </div>
+          <div>
+            <div class="mono-label">Also handles</div>
+            <ul class="also">
+              <li>Moving students when a club gets canceled</li>
+              <li>Deadlines in your school's own time zone</li>
+              <li>Calendar invites so students know where to go</li>
+            </ul>
+          </div>
+          <p class="fit"><strong>A good fit if</strong> you run choice days with paper lists, a Google Form, or a spreadsheet someone fixes by hand.</p>
+        </article>
+
+        <article class="product">
+          <span class="status">In daily use at one school &middot; Pilot schools wanted</span>
+          <h3>Tutoring Scheduler</h3>
+          <p class="promise">Pull students for tutoring without the email chain.</p>
+          <div class="what">
+            <div class="mono-label">What it is</div>
+            <p>A request system for shared support time, such as a lunch tutoring block or an intervention period, where teachers call in the students they need to see.</p>
+          </div>
+          <div>
+            <div class="mono-label">How it works</div>
+            <ol class="steps">
+              <li><span class="step-num" aria-hidden="true">1</span><span>A teacher picks a student, a date, and a period.</span></li>
+              <li><span class="step-num" aria-hidden="true">2</span><span>The app checks for conflicts and your school's priority rules, for example math gets first call on Tuesdays.</span></li>
+              <li><span class="step-num" aria-hidden="true">3</span><span>Everyone can see who has whom, and admin can see how support time is used.</span></li>
+            </ol>
+          </div>
+          <div>
+            <div class="mono-label">Also handles</div>
+            <ul class="also">
+              <li>Requesting a whole group at once</li>
+              <li>Overrides that tell the other teacher why</li>
+              <li>Usage reports by subject, teacher, and student</li>
+            </ul>
+          </div>
+          <p class="fit"><strong>A good fit if</strong> teachers negotiate tutoring pulls by email, a shared sheet, or in the hallway.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it's built -->
+  <section id="built" aria-labelledby="built-h">
+    <div class="container">
+      <h2 id="built-h" class="section-title">Built around your rules, not ours.</h2>
+      <div class="grid">
+        <div class="principle">
+          <h3>Your schedule, configured</h3>
+          <p>Periods, priority days, and deadlines are settings, not a new process you have to adopt.</p>
+        </div>
+        <div class="principle">
+          <h3>The boring details, done right</h3>
+          <p>Like a Friday 3 PM deadline on a server that insists it's 8 PM somewhere else.</p>
+        </div>
+        <div class="principle">
+          <h3>One maker, on purpose</h3>
+          <p>You talk to the person who wrote the code. Your data exports anytime, and if Jernigan Labs ever winds down, you get 90 days' notice and a full export.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section id="privacy" class="band" aria-labelledby="privacy-h">
+    <div class="container">
+      <h2 id="privacy-h" class="section-title">Privacy and student data</h2>
+      <p class="lead">These tools hold student information, so here is exactly what that means. No fine print required.</p>
+      <div class="facts">
+        <div class="fact"><h3>What's collected</h3><p>Name, school email, and club picks or tutoring requests. No grades, addresses, birthdays, or ID numbers.</p></div>
+        <div class="fact"><h3>Where it lives</h3><p>A US-hosted database, encrypted in transit. It's never sold, shared, or used for ads.</p></div>
+        <div class="fact"><h3>Who can see it</h3><p>Your staff, by role. Students see only their own picks. I access it only to fix a problem you report.</p></div>
+        <div class="fact"><h3>Sign-in</h3><p>Your school's Google accounts only, locked to your domain. No separate passwords to manage.</p></div>
+        <div class="fact"><h3>Export and deletion</h3><p>Export everything as CSV anytime. If you leave, your data is deleted within [30] days.</p></div>
+        <div class="fact"><h3>Agreements</h3><p>I'll sign your district's student data privacy agreement before any student data goes in.</p></div>
+      </div>
+      <p style="margin-top: 24px"><a th:href="@{/privacy}" style="font-weight: 600">Read the full privacy policy</a></p>
+    </div>
+  </section>
+
+  <!-- Pilot -->
+  <section id="pilot" aria-labelledby="pilot-h">
+    <div class="container">
+      <h2 id="pilot-h" class="section-title">What a pilot looks like</h2>
+      <p class="lead">About 30 minutes of setup on your end, then one real club day or a few weeks of tutoring.</p>
+      <ol class="grid pilot-steps">
+        <li class="card">
+          <div class="when">Step 1 &middot; 20 min call</div>
+          <h3>Walk me through your schedule</h3>
+          <p>Your periods, deadlines, and the unwritten rules everyone follows. I'll set them up as settings.</p>
+        </li>
+        <li class="card">
+          <div class="when">Step 2 &middot; About 30 min</div>
+          <h3>Send a roster, sign the agreement</h3>
+          <p>A student and staff CSV from your SIS, your data privacy agreement, and one staff contact. I do the import.</p>
+        </li>
+        <li class="card">
+          <div class="when">Step 3 &middot; Run it</div>
+          <h3>Use it, then decide</h3>
+          <p>Keep going if it helps. If not, walk away and your data is deleted within [30] days.</p>
+        </li>
+      </ol>
+      <div class="pricing"><strong>Pricing:</strong> pilots are free through spring 2027. After that, it's one flat yearly price per school, [PRICE] per year, with no per-student fees.</div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="band" aria-labelledby="about-h">
+    <div class="container about">
+      <div class="photo-placeholder">[Photo of Zach, classroom, no students in frame]</div>
+      <div class="about-copy">
+        <h2 id="about-h" class="section-title">Hi, I'm Zach.</h2>
+        <p>I teach dual enrollment Java, object-oriented programming, and data structures full time. I built these tools for my own school and still use them every week, so I know what breaks on a real school day. I'm also finishing an MS in IT at Virginia Tech.</p>
+        <p>Jernigan Labs exists because the fix for my school's scheduling mess turned out to be useful to other schools too.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-h">
+    <div class="container narrow">
+      <h2 id="faq-h" class="section-title">Questions admins ask</h2>
+      <div class="faq">
+        <details>
+          <summary>Do we need Google Workspace?</summary>
+          <p>Yes, for now. Sign-in uses your school's Google accounts. If your school runs on Microsoft, tell me in the form so I know how many schools need it.</p>
+        </details>
+        <details>
+          <summary>How do students and staff get into the system?</summary>
+          <p>A CSV export from your student information system. Direct SIS sync is on the roadmap.</p>
+        </details>
+        <details>
+          <summary>Will it fit our bell schedule?</summary>
+          <p>Periods, days, priority rules, and deadlines are all settings. The pilot call is where we check yours.</p>
+        </details>
+        <details>
+          <summary>What if Jernigan Labs goes away?</summary>
+          <p>You get 90 days' notice and a full export of your data. You can also export anytime, no request needed.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="band" aria-labelledby="contact-h">
+    <div class="container contact">
+      <div class="contact-intro">
+        <h2 id="contact-h" class="section-title">Tell me about your school's schedule.</h2>
+        <p>Ask about a pilot or just ask a question. I read every message and reply within two school days.</p>
+        <p style="font-size: 16px; color: var(--ink)">Or email <a href="mailto:hello@jerniganlabs.com" style="font-weight: 600">hello@jerniganlabs.com</a></p>
+      </div>
+
+      <div class="contact-body">
+        <div th:if="${sent}" class="sent" role="status">
+          <strong>Got it, thanks.</strong> I'll reply from hello@jerniganlabs.com within two school days.
+          <p style="margin-top: 14px; font-size: 15px"><a th:href="@{/#contact}" style="color: var(--ok-dark)">Send another</a></p>
+        </div>
+
+        <form th:unless="${sent}" class="form" th:action="@{/contact}" th:object="${contactForm}" method="post" novalidate>
+          <p th:if="${formError}" class="form-error full" role="alert" th:text="${formError}">Error</p>
+          <p th:if="${#fields.hasErrors('*')}" class="form-error full" role="alert">Please fix the highlighted fields below.</p>
+
+          <label class="field">Name *
+            <input type="text" th:field="*{name}" required autocomplete="name" maxlength="120"
+                   th:attr="aria-invalid=${#fields.hasErrors('name')}, aria-describedby=${#fields.hasErrors('name')} ? 'name-error'">
+            <span th:if="${#fields.hasErrors('name')}" id="name-error" class="error" th:errors="*{name}">Error</span>
+          </label>
+
+          <label class="field">Work email *
+            <input type="email" th:field="*{email}" required autocomplete="email" maxlength="254"
+                   th:attr="aria-invalid=${#fields.hasErrors('email')}, aria-describedby=${#fields.hasErrors('email')} ? 'email-error'">
+            <span th:if="${#fields.hasErrors('email')}" id="email-error" class="error" th:errors="*{email}">Error</span>
+          </label>
+
+          <label class="field">School or district *
+            <input type="text" th:field="*{school}" required autocomplete="organization" maxlength="200"
+                   th:attr="aria-invalid=${#fields.hasErrors('school')}, aria-describedby=${#fields.hasErrors('school')} ? 'school-error'">
+            <span th:if="${#fields.hasErrors('school')}" id="school-error" class="error" th:errors="*{school}">Error</span>
+          </label>
+
+          <label class="field">Role
+            <select th:field="*{role}" th:attr="aria-invalid=${#fields.hasErrors('role')}">
+              <option value="">Select&hellip;</option>
+              <option th:each="r : ${roles}" th:value="${r.key}" th:text="${r.value}">Teacher</option>
+            </select>
+            <span th:if="${#fields.hasErrors('role')}" class="error" th:errors="*{role}">Error</span>
+          </label>
+
+          <fieldset class="full">
+            <legend>Interested in</legend>
+            <div class="checks">
+              <label th:each="opt : ${interestOptions}">
+                <input type="checkbox" th:field="*{interests}" th:value="${opt.key}">
+                <span th:text="${opt.value}">Option</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <label class="field full">Message
+            <textarea th:field="*{message}" rows="5" maxlength="4000" placeholder="How does your school run club days or tutoring now?"
+                      th:attr="aria-invalid=${#fields.hasErrors('message')}"></textarea>
+            <span th:if="${#fields.hasErrors('message')}" class="error" th:errors="*{message}">Error</span>
+          </label>
+
+          <div class="honeypot" aria-hidden="true">
+            <label>Leave this empty <input type="text" th:field="*{website}" tabindex="-1" autocomplete="off"></label>
+          </div>
+
+          <div class="form-foot full">
+            <span>Adults' work contact info only, please. No student details.</span>
+            <button type="submit" class="btn btn-primary">Send message</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+<script th:src="@{/js/site.js}" defer></script>
+</body>
+</html>
