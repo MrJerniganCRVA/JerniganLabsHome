@@ -11,6 +11,11 @@ Needs Node 20+.
 npm install
 npx wrangler d1 migrations apply jerniganlabs-site --local   # once, creates the local table
 npm run dev      # http://localhost:8787 (emails are simulated locally)
+```
+
+For local email testing, put `CONTACT_TO=you@example.com` in a `.dev.vars` file (it's gitignored).
+
+```bash
 npm test         # form validation tests
 ```
 
@@ -41,11 +46,14 @@ npm test         # form validation tests
 All of this is in the Cloudflare dashboard for the account that holds jerniganlabs.com.
 
 1. **Database.** Storage & Databases → D1 → Create database named `jerniganlabs-site`. Copy its ID into
-   `database_id` in `wrangler.jsonc` and commit. Then open the database's Console tab and paste in
+   `database_id` in `wrangler.jsonc` and commit. The ID is safe in a public repo: it only identifies the
+   database, and nothing can read or write it without your Cloudflare login or an API token. Then open the database's Console tab and paste in
    `migrations/0001_contact_submission.sql`, or run `npm run db:migrate` from your machine.
 2. **Email.** jerniganlabs.com → Email → Email Routing: add your business Gmail under Destination addresses
    and click the verification link Cloudflare sends. Then onboard jerniganlabs.com for Email Sending.
-   In `wrangler.jsonc`, set `CONTACT_TO` to that Gmail address.
+   Then, after step 3 creates the Worker: the Worker → Settings → Variables and Secrets → Add →
+   type **Secret**, name `CONTACT_TO`, value = that Gmail address. It's a secret so the address
+   never lands in this public repo, and deploys don't overwrite it.
 3. **Worker.** Workers & Pages → Create → Import a repository → pick this repo. Build command: leave empty.
    Deploy command: `npx wrangler deploy`. Every push to `main` redeploys.
 4. **Domain.** The Worker → Settings → Domains & Routes → Add custom domain `jerniganlabs.com`
