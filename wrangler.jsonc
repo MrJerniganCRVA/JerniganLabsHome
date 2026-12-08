@@ -26,7 +26,7 @@
 
   // Saved copies of every message. Create it once, then paste its id here (see README).
   "d1_databases": [
-    { "binding": "DB", "database_name": "jerniganlabs-site", "database_id": "REPLACE_WITH_D1_DATABASE_ID", "migrations_dir": "migrations" }
+    { "binding": "DB", "database_name": "jerniganlabs-site", "database_id": "36def249-04c2-4ae2-8cc1-68c2695c0d44", "migrations_dir": "migrations" }
   ],
 
   "observability": { "enabled": true }
