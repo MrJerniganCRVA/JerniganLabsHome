@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jerniganlabs-site",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+
+  // The site itself: plain files in ./public. Only /api/* runs the Worker first.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Contact form notifications go to your own verified address (free on the Workers Free plan).
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    "CONTACT_TO": "",
+    "CONTACT_FROM": "site@jerniganlabs.com"
+  },
+
+  // 5 submissions per IP per minute.
+  "ratelimits": [
+    { "name": "CONTACT_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ],
+
+  // Saved copies of every message. Create it once, then paste its id here (see README).
+  "d1_databases": [
+    { "binding": "DB", "database_name": "jerniganlabs-site", "database_id": "REPLACE_WITH_D1_DATABASE_ID", "migrations_dir": "migrations" }
+  ],
+
+  "observability": { "enabled": true }
+}

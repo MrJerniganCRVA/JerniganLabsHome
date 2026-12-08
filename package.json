@@ -1,0 +1,14 @@
+{
+  "name": "jerniganlabs-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/*.test.js",
+    "db:migrate": "wrangler d1 migrations apply jerniganlabs-site --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.1"
+  }
+}

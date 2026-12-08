@@ -1,75 +1,65 @@
 # Jernigan Labs preview site
 
-One-page site for Jernigan Labs with a contact form. Spring Boot 4.2 + Kotlin 2.4, Thymeleaf templates, Postgres on Railway.
+A one-page site with a contact form. Plain HTML and CSS in `public/`, plus one small Cloudflare Worker
+(`src/worker.js`) that handles the contact form. No server, no build step, no database to babysit.
 
 ## Run it locally
 
-Needs JDK 21. Locally the app uses an in-memory H2 database, so messages vanish on restart.
+Needs Node 20+.
 
 ```bash
-./gradlew bootRun          # http://localhost:8080
-./gradlew test             # controller, form, rate limit, and email tests
+npm install
+npx wrangler d1 migrations apply jerniganlabs-site --local   # once, creates the local table
+npm run dev      # http://localhost:8787 (emails are simulated locally)
+npm test         # form validation tests
 ```
 
 ## Where things live
 
 | Path | What it is |
 | --- | --- |
-| `src/main/resources/templates/index.html` | The page. Copy edits go here. |
-| `src/main/resources/templates/fragments.html` | `<head>`, header, footer shared by every page |
-| `src/main/resources/templates/privacy.html` | Draft privacy page (replace before launch) |
-| `src/main/resources/static/css/site.css` | All styles; colors are CSS variables at the top |
-| `src/main/resources/static/js/site.js` | Demo-card tabs (optional; the page works without it) |
-| `src/main/kotlin/.../SiteController.kt` | `GET /`, `GET /privacy`, `POST /contact` |
-| `src/main/kotlin/.../ContactService.kt` | Saves the message, then asks `ContactNotifier` to email |
-| `src/main/resources/db/migration/` | Flyway SQL migrations |
+| `public/index.html` | The page. Copy edits go here. |
+| `public/privacy.html` | Draft privacy page (replace before launch) |
+| `public/404.html` | Not-found page |
+| `public/css/site.css` | All styles; colors are CSS variables at the top |
+| `public/js/site.js` | Demo-card tabs and in-place form submit (the page works without it) |
+| `src/worker.js` | `POST /api/contact`: validate, save to D1, email you |
+| `src/contact.js` | Form rules (validation, honeypot, email text) |
+| `wrangler.jsonc` | Cloudflare config: assets, email, rate limit, database |
+| `migrations/` | D1 table definitions |
 
 ## How the contact form behaves
 
-- Validates on the server and re-shows the form with field errors (HTTP 400).
-- Saves to the database first, then emails a notification. A failed email never loses a message.
-- On success it redirects back to `/#contact` with a thank-you (post/redirect/get, so refresh doesn't resubmit).
+- Validates on the server; with JavaScript on, errors show next to each field, and without it the form still works.
+- Saves the message to D1, then emails it to `CONTACT_TO`. Either one succeeding counts; every submission is also
+  written to Workers Logs.
 - A hidden `website` field catches bots: filled in means a fake thank-you and nothing saved.
-- Each IP gets 5 submissions per rolling hour (`CONTACT_MAX_PER_HOUR`); the counter is in memory.
+- Each IP gets 5 submissions per minute.
 
-## Deploy on Railway
+## Deploy on Cloudflare (one-time setup, about 30 minutes)
 
-1. New project → Deploy from GitHub repo → this repo. Railway builds the `Dockerfile` in the repo root
-   (JDK 21 build stage, slim JRE run stage), so no build or start command needs to be set by hand.
-2. Add a **PostgreSQL** database to the project.
-3. On the web service, set these variables:
+All of this is in the Cloudflare dashboard for the account that holds jerniganlabs.com.
 
-   | Variable | Value |
-   | --- | --- |
-   | `SPRING_PROFILES_ACTIVE` | `prod` |
-   | `PGHOST` | `${{Postgres.PGHOST}}` |
-   | `PGPORT` | `${{Postgres.PGPORT}}` |
-   | `PGDATABASE` | `${{Postgres.PGDATABASE}}` |
-   | `PGUSER` | `${{Postgres.PGUSER}}` |
-   | `PGPASSWORD` | `${{Postgres.PGPASSWORD}}` |
-   | `CONTACT_NOTIFY_TO` | the business Gmail |
-   | `CONTACT_FROM` | `Jernigan Labs <site@jerniganlabs.com>` |
-   | `RESEND_API_KEY` | from resend.com |
+1. **Database.** Storage & Databases → D1 → Create database named `jerniganlabs-site`. Copy its ID into
+   `database_id` in `wrangler.jsonc` and commit. Then open the database's Console tab and paste in
+   `migrations/0001_contact_submission.sql`, or run `npm run db:migrate` from your machine.
+2. **Email.** jerniganlabs.com → Email → Email Routing: add your business Gmail under Destination addresses
+   and click the verification link Cloudflare sends. Then onboard jerniganlabs.com for Email Sending.
+   In `wrangler.jsonc`, set `CONTACT_TO` to that Gmail address.
+3. **Worker.** Workers & Pages → Create → Import a repository → pick this repo. Build command: leave empty.
+   Deploy command: `npx wrangler deploy`. Every push to `main` redeploys.
+4. **Domain.** The Worker → Settings → Domains & Routes → Add custom domain `jerniganlabs.com`
+   (and `www.jerniganlabs.com` if you want it).
+5. Submit the form once on the live site and check that the email arrives.
 
-   Railway can also reach Postgres over its private network; the `PG*` references above handle that.
-4. Flyway creates the table on first start.
-5. Settings → Networking → add custom domain `jerniganlabs.com` and create the DNS record Railway shows in Cloudflare.
-
-### Why Resend instead of Gmail SMTP
-
-Railway only allows outbound SMTP on the Pro plan and above, so notifications go through Resend's HTTPS API instead
-([Railway docs](https://docs.railway.com/networking/outbound-networking)). In Resend, verify `jerniganlabs.com` by adding
-the DNS records it gives you in Cloudflare, then create an API key. Until `RESEND_API_KEY`, `CONTACT_FROM`, and
-`CONTACT_NOTIFY_TO` are all set, the form still saves messages and just logs that email is off.
-
-To read saved messages before there's an admin page, use Railway's database **Data** tab or:
+Read saved messages in the D1 database's Console tab:
 
 ```sql
-select created_at, name, email, school, role, interests, message from contact_submission order by created_at desc;
+SELECT created_at, name, email, school, role, interests, message FROM contact_submission ORDER BY id DESC;
 ```
 
 ## Before launch
 
-- Fill in `[PRICE]` and the `[30]`-day deletion window in `index.html` and `privacy.html`.
+- Fill in `[PRICE]` and the `[30]`-day deletion window in `public/index.html` and `public/privacy.html`.
 - Replace the photo placeholder and the draft privacy page.
 - Don't go live until the SCC Certificate of Organization arrives (the footer says "LLC").

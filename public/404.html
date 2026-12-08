@@ -1,44 +1,45 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:fragment="head(title)">
+<html lang="en">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title th:text="${title}">Jernigan Labs</title>
+  <title>Page not found | Jernigan Labs</title>
   <meta name="description" content="Scheduling software for club days and tutoring, built by a working CS teacher. Free pilots through spring 2027.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
-  <link rel="stylesheet" th:href="@{/css/site.css}">
-  <link rel="icon" th:href="@{/favicon.svg}" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-
-<header th:fragment="header" class="site-header">
+<header class="site-header">
   <div class="inner">
-    <a th:href="@{/}" class="brand">
+    <a href="/" class="brand">
       <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="#1F2A44"/><path d="M11 7v9a3 3 0 0 1-6 0" stroke="#FAF8F3" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M16 7v14h7" stroke="#F59E0B" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>Jernigan Labs</span>
     </a>
     <nav class="site-nav" aria-label="Main">
-      <a th:href="@{/#tools}">Tools</a>
-      <a th:href="@{/#privacy}">Privacy</a>
-      <a th:href="@{/#pilot}">Pilots</a>
-      <a th:href="@{/#about}">About</a>
-      <a th:href="@{/#faq}">FAQ</a>
-      <a th:href="@{/#contact}" class="btn btn-primary btn-small">Contact</a>
+      <a href="/#tools">Tools</a>
+      <a href="/#privacy">Privacy</a>
+      <a href="/#pilot">Pilots</a>
+      <a href="/#about">About</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/#contact" class="btn btn-primary btn-small">Contact</a>
     </nav>
   </div>
 </header>
-
-<footer th:fragment="footer" class="site-footer">
+<main class="container narrow">
+  <h1 class="section-title">That page isn't here.</h1>
+  <p class="lead">Try the <a href="/">home page</a>, or email <a href="mailto:hello@jerniganlabs.com">hello@jerniganlabs.com</a>.</p>
+</main>
+<footer class="site-footer">
   <div class="inner">
     <div class="row">
       <span>&copy; 2026 Jernigan Labs, LLC &middot; Richmond, Virginia</span>
-      <span><a href="mailto:hello@jerniganlabs.com">hello@jerniganlabs.com</a> &middot; <a th:href="@{/privacy}">Privacy policy</a></span>
+      <span><a href="mailto:hello@jerniganlabs.com">hello@jerniganlabs.com</a> &middot; <a href="/privacy">Privacy policy</a></span>
     </div>
     <div>Also in the lab: project-based CS curriculum (CodeMart, VelociTrack), coming later. Check "CS curriculum" in the form for a heads-up.</div>
   </div>
 </footer>
-
 </body>
 </html>

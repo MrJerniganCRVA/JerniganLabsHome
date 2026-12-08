@@ -1,9 +1,6 @@
-.gradle/
-build/
-!gradle/wrapper/gradle-wrapper.jar
-.idea/
-*.iml
-.kotlin/
-data/
+node_modules/
+.wrangler/
+.dev.vars
 .env
 .DS_Store
+.idea/
