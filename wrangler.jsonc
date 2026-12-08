@@ -13,9 +13,9 @@
   },
 
   // Contact form notifications go to your own verified address (free on the Workers Free plan).
+  // CONTACT_TO is a secret set in the Cloudflare dashboard, not here, so the address stays out of this public repo.
   "send_email": [{ "name": "EMAIL" }],
   "vars": {
-    "CONTACT_TO": "",
     "CONTACT_FROM": "site@jerniganlabs.com"
   },
 
