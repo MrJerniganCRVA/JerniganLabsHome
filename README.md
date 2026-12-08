@@ -34,7 +34,8 @@ Needs JDK 21. Locally the app uses an in-memory H2 database, so messages vanish 
 
 ## Deploy on Railway
 
-1. New project → Deploy from GitHub repo → this repo. Railway detects Gradle and runs the single boot jar.
+1. New project → Deploy from GitHub repo → this repo. Railway builds the `Dockerfile` in the repo root
+   (JDK 21 build stage, slim JRE run stage), so no build or start command needs to be set by hand.
 2. Add a **PostgreSQL** database to the project.
 3. On the web service, set these variables:
 
