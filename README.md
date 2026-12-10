@@ -68,6 +68,5 @@ SELECT created_at, name, email, school, role, interests, message FROM contact_su
 
 ## Before launch
 
-- Fill in `[PRICE]` and the `[30]`-day deletion window in `public/index.html` and `public/privacy.html`.
 - Replace the photo placeholder and the draft privacy page.
 - Don't go live until the SCC Certificate of Organization arrives (the footer says "LLC").

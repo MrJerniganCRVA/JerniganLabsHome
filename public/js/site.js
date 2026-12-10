@@ -89,10 +89,10 @@
           showError("Please fix the highlighted fields below.");
           if (first) first.focus();
         } else {
-          showError(data.error || "Something went wrong. Please email hello@jerniganlabs.com.");
+          showError(data.error || "Something went wrong. Please email jerniganlabs@gmail.com.");
         }
       })
-      .catch(function () { showError("Couldn't reach the server. Please email hello@jerniganlabs.com."); })
+      .catch(function () { showError("Couldn't reach the server. Please email jerniganlabs@gmail.com."); })
       .finally(function () { button.disabled = false; });
   });
 })();
