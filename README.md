@@ -27,6 +27,9 @@ npm test         # form validation tests
 | `public/privacy.html` | Draft privacy page (replace before launch) |
 | `public/404.html` | Not-found page |
 | `public/css/site.css` | All styles; colors are CSS variables at the top |
+| `public/og-image.png` | Link preview image (1200x630) for texts, LinkedIn, etc. Swap in your own at the same size. |
+| `public/apple-touch-icon.png` | Home-screen icon for iPhones (180x180) |
+| `public/robots.txt` | Lets search engines crawl the site |
 | `public/js/site.js` | Demo-card tabs and in-place form submit (the page works without it) |
 | `src/worker.js` | `POST /api/contact`: validate, save to D1, email you |
 | `src/contact.js` | Form rules (validation, honeypot, email text) |
@@ -69,4 +72,5 @@ SELECT created_at, name, email, school, role, interests, message FROM contact_su
 ## Before launch
 
 - Replace the photo placeholder and the draft privacy page.
+- Link previews and the canonical links point at https://jerniganlabs.com, so they only work once that domain serves the site.
 - Don't go live until the SCC Certificate of Organization arrives (the footer says "LLC").
