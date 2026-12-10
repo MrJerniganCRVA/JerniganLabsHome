@@ -29,5 +29,17 @@
     { "binding": "DB", "database_name": "jerniganlabs-site", "database_id": "36def249-04c2-4ae2-8cc1-68c2695c0d44", "migrations_dir": "migrations" }
   ],
 
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+
+  // Settings for branch Previews (Workers Builds runs `npx wrangler preview` on non-main branches).
+  // Cloudflare requires this block. Previews don't inherit vars or D1 from above, so they're repeated here.
+  // Previews share the production D1 table, so test messages sent from a Preview land there too.
+  // Email and the rate limit aren't listed for Previews; the Worker skips them when they're missing.
+  "previews": {
+    "vars": { "CONTACT_FROM": "site@jerniganlabs.com" },
+    "d1_databases": [
+      { "binding": "DB", "database_name": "jerniganlabs-site", "database_id": "36def249-04c2-4ae2-8cc1-68c2695c0d44", "migrations_dir": "migrations" }
+    ],
+    "observability": { "enabled": true, "logs": { "enabled": true } }
+  }
 }

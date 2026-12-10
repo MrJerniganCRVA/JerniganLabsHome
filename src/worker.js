@@ -33,7 +33,7 @@ async function handleContact(request, env) {
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
     const { success } = await env.CONTACT_LIMITER.limit({ key: ip });
     if (!success) {
-      return reply(429, { ok: false, error: "That's a lot of messages at once. Please wait a minute or email hello@jerniganlabs.com." }, "/?error=1#contact");
+      return reply(429, { ok: false, error: "That's a lot of messages at once. Please wait a minute or email jerniganlabs@gmail.com." }, "/?error=1#contact");
     }
   }
 
@@ -61,6 +61,7 @@ async function handleContact(request, env) {
       await env.EMAIL.send({
         to: env.CONTACT_TO,
         from: env.CONTACT_FROM,
+        replyTo: form.email,
         subject: `New Jernigan Labs message from ${form.name} (${form.school})`,
         text: notificationText(form),
       });
@@ -74,7 +75,7 @@ async function handleContact(request, env) {
   console.log("contact_submission", JSON.stringify({ saved, emailed, ...form, website: undefined }));
 
   if (!saved && !emailed) {
-    return reply(500, { ok: false, error: "Something went wrong sending that. Please email hello@jerniganlabs.com." }, "/?error=1#contact");
+    return reply(500, { ok: false, error: "Something went wrong sending that. Please email jerniganlabs@gmail.com." }, "/?error=1#contact");
   }
   return reply(200, { ok: true }, "/?sent=1#contact");
 }
