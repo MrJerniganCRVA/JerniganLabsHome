@@ -11,6 +11,7 @@ export const INTERESTS = {
   clubs: "Club Day Scheduler",
   tutoring: "Tutoring Scheduler",
   pilot: "A free pilot",
+  custom: "A custom build",
   curriculum: "CS curriculum",
 };
 
