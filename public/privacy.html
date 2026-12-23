@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy policy | Jernigan Labs</title>
-  <meta name="description" content="How Jernigan Labs handles contact form messages and student data in its school scheduling tools.">
+  <meta name="description" content="How Jernigan Labs handles contact form messages and student and staff data in its Club Day and Tutoring Scheduler tools.">
   <link rel="canonical" href="https://jerniganlabs.com/privacy">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Jernigan Labs">
   <meta property="og:title" content="Privacy policy | Jernigan Labs">
-  <meta property="og:description" content="How Jernigan Labs handles contact form messages and student data in its school scheduling tools.">
+  <meta property="og:description" content="How Jernigan Labs handles contact form messages and student and staff data in its Club Day and Tutoring Scheduler tools.">
   <meta property="og:url" content="https://jerniganlabs.com/privacy">
   <meta property="og:image" content="https://jerniganlabs.com/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
   <meta property="og:image:alt" content="Jernigan Labs: Club days and tutoring pulls, without the spreadsheet.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Privacy policy | Jernigan Labs">
-  <meta name="twitter:description" content="How Jernigan Labs handles contact form messages and student data in its school scheduling tools.">
+  <meta name="twitter:description" content="How Jernigan Labs handles contact form messages and student and staff data in its Club Day and Tutoring Scheduler tools.">
   <meta name="twitter:image" content="https://jerniganlabs.com/og-image.png">
   <meta name="twitter:image:alt" content="Jernigan Labs: Club days and tutoring pulls, without the spreadsheet.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,20 +48,74 @@
 </header>
 <main class="container narrow policy">
   <h1 class="section-title">Privacy policy</h1>
-  <p class="draft-note">Draft. This page will be replaced by the reviewed privacy policy before launch.</p>
+  <p>Last updated: December 2026</p>
+  <p>Jernigan Labs, LLC is a one-person business in Richmond, Virginia, run by Zach Jernigan. This page covers this website and the two school tools I host: the Club Day Scheduler and the Tutoring Scheduler. Questions or requests go to <a href="mailto:jerniganlabs@gmail.com">jerniganlabs@gmail.com</a>.</p>
 
   <h2>This website</h2>
-  <p>The contact form stores what you type (your name, work email, school, role, interests, and message) so I can reply. It is not sold, shared, or used for advertising. To have a message deleted, email <a href="mailto:jerniganlabs@gmail.com">jerniganlabs@gmail.com</a>.</p>
+  <ul>
+    <li><strong>The contact form</strong> keeps what you type: your name, work email, school, role, the boxes you tick, and your message. I use it only to reply to you.</li>
+    <li><strong>Where it goes:</strong> each message is saved in a database at Cloudflare, which hosts this site, and emailed to my business inbox at Google. Cloudflare also keeps a copy in its error logs for about seven days.</li>
+    <li><strong>How long:</strong> I keep messages for up to 12 months, then delete them unless we are working together. Ask and I'll delete yours sooner.</li>
+    <li><strong>Your IP address</strong> is used to stop people from sending more than a few messages a minute. The site doesn't save it.</li>
+    <li><strong>No cookies, tracking, or ads.</strong> The page's fonts load from Google Fonts, so Google sees your IP address when the page loads.</li>
+    <li>Nothing you send is sold, or shared with anyone other than the services named here.</li>
+  </ul>
 
   <h2>The scheduling tools</h2>
+  <p>Schools use these tools under a contract with Jernigan Labs, and your school decides what goes in. I handle the data on your school's behalf and only to run the tools for you.</p>
+
+  <h3>What's stored</h3>
   <ul>
-    <li>Collected: name, school email, and club picks or tutoring requests. No grades, addresses, birthdays, or ID numbers.</li>
-    <li>Stored in a US-hosted database and encrypted in transit.</li>
-    <li>Your staff see data by role. Students see only their own picks. Jernigan Labs accesses it only to fix a problem you report.</li>
-    <li>Sign-in uses your school's Google accounts, limited to your domain.</li>
-    <li>Schools can export everything as CSV at any time. If a school leaves, its data is deleted within 30 days.</li>
-    <li>Jernigan Labs will sign your district's student data privacy agreement before any student data goes in.</li>
+    <li><strong>Students:</strong> name, school email, and their club sign-ups or tutoring sessions, with attendance.</li>
+    <li><strong>Tutoring Scheduler only:</strong> the student ID number from your roster, which teacher each student has in each period, and, if your school uses this feature, a student's special education case manager and the tutoring minutes they received.</li>
+    <li><strong>Staff:</strong> name, school email, subject, room, lunch, and role in the tool.</li>
+    <li><strong>Never collected:</strong> grades, home addresses, birthdays, or health records.</li>
   </ul>
+
+  <h3>Who can see it</h3>
+  <ul>
+    <li>Staff see what their role needs. Teachers see their own students and sessions, and admins see the whole school.</li>
+    <li>In the Club Day Scheduler, students sign in and see only their own sign-ups. The Tutoring Scheduler has no student sign-in, and students only get the calendar invite.</li>
+    <li>I see your data only to set up your school, import your roster, and fix problems you report.</li>
+  </ul>
+
+  <h3>Sign-in and Google</h3>
+  <ul>
+    <li>Everyone signs in with your school's Google accounts, and only accounts on your school's domain get in.</li>
+    <li>Teachers can let the tool add events to their own Google Calendar. It then sends calendar invites from that teacher, with the students as guests, inside your school's Google Workspace. The tool keeps the Google permission it needs to do this until the teacher removes it.</li>
+  </ul>
+
+  <h3>Where it's kept</h3>
+  <ul>
+    <li>In a database at a US hosting provider (currently Railway), sent over encrypted connections.</li>
+  </ul>
+
+  <h3>Your school stays in control</h3>
+  <ul>
+    <li>Admins can download their data as spreadsheets (CSV in the Club Day Scheduler, an Excel report in the Tutoring Scheduler). I'll send a full copy of everything on request.</li>
+    <li>I'll correct or delete any record your school asks me to.</li>
+    <li>If your school stops using a tool, I delete its data within 30 days. Backups held by the hosting provider expire on their own schedule after that.</li>
+  </ul>
+
+  <h3>What I'll never do</h3>
+  <ul>
+    <li>Sell student or staff data, or use it for advertising of any kind.</li>
+    <li>Build student profiles for anything other than running the tools for your school.</li>
+    <li>Share it, except with the services named on this page that run the tools, or when the law requires it.</li>
+  </ul>
+
+  <h3>Agreements and the law</h3>
+  <ul>
+    <li>I'll sign your district's student data privacy agreement before any student data goes in. Where it differs from this page, the agreement wins.</li>
+    <li>I handle student data the way FERPA and Virginia's law for school service providers (Virginia Code &sect; 22.1-289.01) expect of a school vendor.</li>
+    <li>If I ever learn that someone got into your school's data without permission, I'll tell your school's contact as soon as I can.</li>
+  </ul>
+
+  <h2>Custom builds</h2>
+  <p>If your school hosts a custom tool, the data stays on your servers and your own policies apply. If I host it, everything above applies.</p>
+
+  <h2>Changes to this page</h2>
+  <p>If I change how student data is handled, I'll email each school using the tools before the change takes effect, and update the date at the top.</p>
 
   <p><a href="/">Back to the home page</a></p>
 </main>

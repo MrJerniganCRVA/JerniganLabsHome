@@ -24,7 +24,7 @@ npm test         # form validation tests
 | Path | What it is |
 | --- | --- |
 | `public/index.html` | The page. Copy edits go here. |
-| `public/privacy.html` | Draft privacy page (replace before launch) |
+| `public/privacy.html` | Privacy policy (update the date at the top whenever it changes) |
 | `public/404.html` | Not-found page |
 | `public/css/site.css` | All styles; colors are CSS variables at the top |
 | `public/og-image.png` | Link preview image (1200x630) for texts, LinkedIn, etc. Swap in your own at the same size. |
@@ -71,6 +71,7 @@ SELECT created_at, name, email, school, role, interests, message FROM contact_su
 
 ## Before launch
 
-- Replace the photo placeholder and the draft privacy page.
+- Replace the photo placeholder.
+- Have the privacy page reviewed, and keep it in step with the scheduling tools if what they store changes.
 - Link previews and the canonical links point at https://jerniganlabs.com, so they only work once that domain serves the site.
 - Don't go live until the SCC Certificate of Organization arrives (the footer says "LLC").
