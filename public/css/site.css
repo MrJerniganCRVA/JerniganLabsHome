@@ -191,4 +191,6 @@ legend { font-weight: 600; font-size: 15px; margin-bottom: 8px; padding: 0; }
 .policy h2 { margin-top: 36px; font-size: clamp(21px, 1.5vw + 16px, 24px); }
 .policy p, .policy li { color: var(--muted); font-size: 17px; }
 .policy p { margin-top: 12px; }
+.policy h3 { margin-top: 24px; font-size: 19px; }
+.policy ul { margin-top: 10px; }
 .draft-note { margin-top: 20px; padding: 14px 16px; border-radius: 10px; background: var(--accent-tint); font-size: 15px; }
